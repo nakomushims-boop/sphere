@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>VibeSpace — Share your vibe</title>
+<style>
+:root{--bg:#090b12;--panel:#111521;--panel2:#171d2b;--line:#252d40;--text:#f4f6fb;--muted:#929bb0;--purple:#8b5cf6;--pink:#ec4899;--cyan:#38bdf8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#21143d 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:1240px;margin:auto;min-height:100vh}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#090b12eF;backdrop-filter:blur(18px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850;letter-spacing:-.8px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900}
+.search{width:min(38vw,390px);background:var(--panel);border:1px solid var(--line);padding:11px 15px;border-radius:14px;color:var(--text);outline:none}.header-right{display:flex;align-items:center;gap:12px}.round{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:50%;display:grid;place-items:center}.avatar{width:39px;height:39px;border-radius:50%;background:linear-gradient(135deg,#f472b6,#8b5cf6);display:grid;place-items:center;font-weight:800}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 260px;gap:22px;padding:24px 20px}.sidebar,.rightbar{position:sticky;top:94px;height:max-content}.side-title{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:18px 12px 9px}.nav{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:13px;color:#bac2d3;margin:4px 0;cursor:pointer}.nav.active,.nav:hover{background:#211a39;color:white}.nav.active{box-shadow:inset 3px 0 var(--purple)}.nav-icon{width:22px;text-align:center;font-size:18px}.create{width:100%;border:0;border-radius:13px;padding:13px;background:linear-gradient(110deg,var(--purple),var(--pink));font-weight:800;margin:14px 0}
+main{min-width:0}.welcome{padding:4px 0 17px}.welcome h1{font-size:25px;margin:0 0 3px;letter-spacing:-.7px}.welcome p{margin:0;color:var(--muted)}
+.card{background:linear-gradient(145deg,#141a29,#101521);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:17px}.stories{display:flex;gap:15px;overflow:auto;padding:3px 0 16px}.story{min-width:67px;text-align:center;font-size:12px;color:var(--muted)}.story-pic{width:58px;height:58px;border-radius:50%;padding:3px;margin:0 auto 6px;background:linear-gradient(135deg,var(--purple),var(--pink),#fbbf24)}.story-pic span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#24283a;border:2px solid #111521;font-size:22px}
+.composer-top{display:flex;gap:11px;align-items:center}.composer-top input{flex:1;min-width:0;background:#0b0f19;border:1px solid var(--line);border-radius:13px;padding:13px;color:white;outline:none}.composer-actions{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:8px;flex-wrap:wrap}.action{background:transparent;border:0;color:var(--muted);padding:8px 10px;border-radius:10px}.action:hover{background:var(--panel2);color:white}.primary{background:var(--purple);border:0;border-radius:10px;padding:9px 16px;font-weight:750}
+.post-head{display:flex;align-items:center;gap:10px}.post-head .meta{flex:1}.post-head strong{display:block}.meta small{color:var(--muted)}.more{background:none;border:0;color:var(--muted);font-size:21px}.post-text{margin:15px 0;color:#e3e7f0}.post-image{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:linear-gradient(135deg,#282047,#14354b);display:block}.post-actions{display:flex;gap:17px;border-top:1px solid var(--line);margin-top:14px;padding-top:11px}.post-actions button{background:none;border:0;color:var(--muted);padding:5px 0}.post-actions button.liked{color:#fb7185}.right-card h3{margin:0 0 13px;font-size:15px}.trend{padding:10px 0;border-bottom:1px solid var(--line)}.trend:last-child{border:0}.trend small{color:var(--muted);display:block}.person{display:flex;align-items:center;gap:9px;margin:12px 0}.person .name{flex:1;font-size:13px}.follow{border:1px solid #59419a;color:#c4b5fd;background:#211a39;border-radius:9px;padding:6px 10px;font-size:12px}
+footer{color:#667085;font-size:11px;padding:12px}.empty{color:var(--muted);text-align:center;padding:20px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid}.modal-box{width:min(520px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}.modal-box h2{margin:0 0 14px}.modal-box textarea{width:100%;min-height:130px;resize:vertical;background:#0b0f19;border:1px solid var(--line);border-radius:12px;padding:13px;color:white;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:13px}.secondary{background:var(--panel2);border:1px solid var(--line);padding:9px 14px;border-radius:10px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#24203a;border:1px solid #55418c;padding:10px 16px;border-radius:12px;display:none;z-index:20}
+@media(max-width:980px){.layout{grid-template-columns:190px minmax(0,1fr)}.rightbar{display:none}}
+@media(max-width:680px){header{height:62px;padding:0 13px}.search{display:none}.layout{display:block;padding:16px 12px}.sidebar{position:static;display:flex;overflow:auto;gap:4px;margin-bottom:15px}.side-title,.sidebar .create{display:none}.nav{white-space:nowrap;padding:9px 12px;font-size:13px}.nav-icon{font-size:16px}.welcome h1{font-size:22px}.card{padding:14px;border-radius:15px}.brand{font-size:19px}.header-right{gap:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">V</div>VibeSpace</div>
+  <input class="search" id="search" placeholder="Search people, posts, vibes…">
+  <div class="header-right"><button class="round" title="Notifications" onclick="toast('No new notifications')">♧</button><button class="round" title="Messages" onclick="toast('Messages coming soon')">✉</button><div class="avatar">V</div></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="nav active" onclick="setNav(this,'Home')"><span class="nav-icon">⌂</span> Home</div>
+  <div class="nav" onclick="setNav(this,'Explore')"><span class="nav-icon">⌕</span> Explore</div>
+  <div class="nav" onclick="setNav(this,'Videos')"><span class="nav-icon">▷</span> Videos</div>
+  <div class="nav" onclick="setNav(this,'Live')"><span class="nav-icon">◉</span> Live</div>
+  <div class="nav" onclick="setNav(this,'Events')"><span class="nav-icon">▦</span> Events</div>
+  <div class="nav" onclick="setNav(this,'Saved')"><span class="nav-icon">♡</span> Saved</div>
+  <button class="create" onclick="openComposer()">＋ Create Post</button>
+</aside>
+<main>
+  <div class="welcome"><h1>မင်္ဂလာပါ 👋 Welcome to VibeSpace</h1><p>Share your moments. Connect with your community.</p></div>
+  <section class="card">
+    <div class="stories">
+      <div class="story"><div class="story-pic"><span>＋</span></div>Your story</div>
+      <div class="story"><div class="story-pic"><span>🌄</span></div>May Thu</div>
+      <div class="story"><div class="story-pic"><span>🎧</span></div>Ko Min</div>
+      <div class="story"><div class="story-pic"><span>🌿</span></div>Thiri</div>
+      <div class="story"><div class="story-pic"><span>📷</span></div>Htet</div>
+      <div class="story"><div class="story-pic"><span>✨</span></div>Su Su</div>
+    </div>
+    <div class="composer-top"><div class="avatar">V</div><input id="quickPost" placeholder="What's on your mind? / ဘာတွေမျှဝေချင်လဲ"></div>
+    <div class="composer-actions"><div><button class="action" onclick="openComposer()">▧ Photo</button><button class="action" onclick="toast('Video upload will be available after backend setup')">▷ Video</button><button class="action" onclick="toast('Live streaming setup required')">◉ Go Live</button></div><button class="primary" onclick="quickPublish()">Post</button></div>
+  </section>
+  <div id="feed">
+    <article class="card post">
+      <div class="post-head"><div class="avatar">M</div><div class="meta"><strong>May Thu</strong><small>2 hours ago · Yangon</small></div><button class="more">•••</button></div>
+      <p class="post-text">တစ်နေ့တာရဲ့ အလှဆုံးအချိန်က ကိုယ်ချစ်တဲ့အရာလေးတွေနဲ့ အေးချမ်းစွာ ဖြတ်သန်းရတဲ့အချိန်ပါပဲ။ 🌿✨</p>
+      <img class="post-image" alt="Mountain landscape at sunset" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85">
+      <div class="post-actions"><button onclick="like(this)">♡ <span>128</span> Likes</button><button onclick="toast('Comment feature needs account setup')">▢ 24 Comments</button><button onclick="sharePost()">↗ Share</button></div>
+    </article>
+    <article class="card post">
+      <div class="post-head"><div class="avatar">K</div><div class="meta"><strong>Ko Min</strong><small>5 hours ago · Mandalay</small></div><button class="more">•••</button></div>
+      <p class="post-text">Good vibes only. Keep moving forward! 💜</p>
+      <div class="post-actions"><button onclick="like(this)">♡ <span>86</span> Likes</button><button onclick="toast('Comment feature needs account setup')">▢ 12 Comments</button><button onclick="sharePost()">↗ Share</button></div>
+    </article>
+  </div>
+  <footer>VibeSpace © 2026 · Myanmar + English · Demo preview</footer>
+</main>
+<aside class="rightbar">
+  <section class="card right-card"><h3>🔥 Trending</h3><div class="trend"><strong>#MyanmarVibes</strong><small>2.4K posts</small></div><div class="trend"><strong>#DailyMoments</strong><small>1.8K posts</small></div><div class="trend"><strong>#MusicLovers</strong><small>956 posts</small></div><div class="trend"><strong>#VibeSpace</strong><small>New community</small></div></section>
+  <section class="card right-card"><h3>People to follow</h3><div class="person"><div class="avatar">T</div><div class="name"><strong>Thiri Win</strong><br><small>Creator</small></div><button class="follow" onclick="follow(this)">Follow</button></div><div class="person"><div class="avatar">H</div><div class="name"><strong>Htet Aung</strong><br><small>Photographer</small></div><button class="follow" onclick="follow(this)">Follow</button></div><div class="person"><div class="avatar">S</div><div class="name"><strong>Su Su</strong><br><small>Music lover</small></div><button class="follow" onclick="follow(this)">Follow</button></div></section>
+</aside>
+</div>
+</div>
+<div class="modal" id="composer"><div class="modal-box"><h2>Create a post</h2><textarea id="postText" placeholder="What's on your mind? / ဘာတွေမျှဝေချင်လဲ"></textarea><div class="modal-actions"><button class="secondary" onclick="closeComposer()">Cancel</button><button class="primary" onclick="publish()">Publish</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2400)}
+function openComposer(){document.getElementById('composer').classList.add('open');document.getElementById('postText').focus()}
+function closeComposer(){document.getElementById('composer').classList.remove('open')}
+function publish(){const text=document.getElementById('postText').value.trim();if(!text){toast('Please write something first');return}addPost(text);document.getElementById('postText').value='';closeComposer();toast('Post added to this preview')}
+function quickPublish(){const input=document.getElementById('quickPost');const text=input.value.trim();if(!text){openComposer();return}addPost(text);input.value='';toast('Post added to this preview')}
+function addPost(text){const article=document.createElement('article');article.className='card post';const p=document.createElement('p');p.className='post-text';p.textContent=text;article.innerHTML='<div class="post-head"><div class="avatar">V</div><div class="meta"><strong>You</strong><small>Just now</small></div><button class="more">•••</button></div>';article.appendChild(p);const actions=document.createElement('div');actions.className='post-actions';actions.innerHTML='<button onclick="like(this)">♡ <span>0</span> Likes</button><button onclick="toast(\\'Comment feature needs account setup\\')">▢ 0 Comments</button><button onclick="sharePost()">↗ Share</button>';article.appendChild(actions);document.getElementById('feed').prepend(article)}
+function like(btn){const n=btn.querySelector('span');const liked=btn.classList.toggle('liked');n.textContent=Number(n.textContent)+(liked?1:-1);btn.firstChild.textContent=liked?'♥ ':'♡ '}
+function sharePost(){if(navigator.share){navigator.share({title:'VibeSpace',text:'Check out this post on VibeSpace'}).catch(()=>{})}else{navigator.clipboard?.writeText(location.href);toast('Link copied (if clipboard permission is available)')}}
+function follow(btn){btn.textContent=btn.textContent==='Follow'?'Following':'Follow';btn.style.opacity=btn.textContent==='Following'?'.65':'1'}
+function setNav(el,name){document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));el.classList.add('active');if(name!=='Home')toast(name+' section is a preview placeholder')}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')toast('Search backend will be connected later')});
+document.getElementById('composer').addEventListener('click',e=>{if(e.target.id==='composer')closeComposer()});
+</script>
+</body>
+</html>
